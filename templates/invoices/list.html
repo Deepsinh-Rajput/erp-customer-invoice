@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="page-header">
+    <h1>Invoices</h1>
+    <a href="/invoices/create" class="btn btn-success">+ New Invoice</a>
+</div>
+
+<!-- Filter by status -->
+<div class="card">
+    <form method="GET" action="/invoices">
+        <label style="font-weight:bold; margin-right:10px;">Filter by Status:</label>
+        <select name="status" onchange="this.form.submit()"
+                style="padding:8px; border:1px solid #ddd; border-radius:5px;">
+            <option value="">All Invoices</option>
+            <option value="Draft"   {{ 'selected' if selected_status=='Draft' }}>Draft</option>
+            <option value="Sent"    {{ 'selected' if selected_status=='Sent' }}>Sent</option>
+            <option value="Paid"    {{ 'selected' if selected_status=='Paid' }}>Paid</option>
+            <option value="Overdue" {{ 'selected' if selected_status=='Overdue' }}>Overdue</option>
+        </select>
+        {% if selected_status %}
+            <a href="/invoices" class="btn btn-warning" style="margin-left:10px;">Clear</a>
+        {% endif %}
+    </form>
+</div>
+
+<!-- Invoices table -->
+<div class="card">
+    <table>
+        <thead>
+            <tr>
+                <th>Invoice #</th>
+                <th>Customer</th>
+                <th>Issue Date</th>
+                <th>Due Date</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for inv in invoices %}
+            <tr>
+                <td><strong>{{ inv[1] }}</strong></td>
+                <td>{{ inv[12] }}</td>
+                <td>{{ inv[3] }}</td>
+                <td>{{ inv[4] }}</td>
+                <td>₹{{ "%.2f"|format(inv[8]) }}</td>
+                <td>
+                    <span class="badge badge-{{ inv[9]|lower }}">
+                        {{ inv[9] }}
+                    </span>
+                </td>
+                <td>
+                    <a href="/invoices/{{ inv[0] }}" class="btn btn-primary">View</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    {% if not invoices %}
+        <p style="text-align:center; padding:20px; color:#999;">
+            No invoices found.
+        </p>
+    {% endif %}
+</div>
+
+{% endblock %}

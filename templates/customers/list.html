@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="page-header">
+    <h1>Customers</h1>
+    <a href="/customers/add" class="btn btn-success">+ Add Customer</a>
+</div>
+
+<!-- Search bar -->
+<div class="card">
+    <form method="GET" action="/customers">
+        <input type="text" name="search" 
+               placeholder="Search by name, company or city..."
+               value="{{ search or '' }}"
+               style="width:80%; padding:10px; border:1px solid #ddd; border-radius:5px;">
+        <button type="submit" class="btn btn-primary" style="margin-left:10px;">Search</button>
+        <a href="/customers" class="btn btn-warning" style="margin-left:5px;">Clear</a>
+    </form>
+</div>
+
+<!-- Customers table -->
+<div class="card">
+    <table>
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Company</th>
+                <th>Phone</th>
+                <th>City</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for customer in customers %}
+            <tr>
+                <td>{{ customer[0] }}</td>
+                <td>{{ customer[1] }}</td>
+                <td>{{ customer[4] }}</td>
+                <td>{{ customer[3] }}</td>
+                <td>{{ customer[5] }}</td>
+                <td>
+                    <span class="badge badge-{{ customer[7]|lower }}">
+                        {{ customer[7] }}
+                    </span>
+                </td>
+                <td>
+                    <a href="/customers/{{ customer[0] }}" class="btn btn-primary">View</a>
+                    <a href="/customers/edit/{{ customer[0] }}" class="btn btn-warning">Edit</a>
+                    <form method="POST" action="/customers/delete/{{ customer[0] }}" style="display:inline;">
+                        <button type="submit" class="btn btn-danger"
+                            onclick="return confirm('Delete this customer?')">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    {% if not customers %}
+        <p style="text-align:center; padding:20px; color:#999;">No customers found.</p>
+    {% endif %}
+</div>
+
+{% endblock %}

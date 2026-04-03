@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="page-header">
+    <h1>{{ invoice[1] }}</h1>
+    <a href="/invoices" class="btn btn-warning">← Back</a>
+</div>
+
+<!-- Status Update -->
+<div class="card">
+    <strong>Current Status: </strong>
+    <span class="badge badge-{{ invoice[9]|lower }}">{{ invoice[9] }}</span>
+
+    <form method="POST"
+          action="/invoices/{{ invoice[0] }}/status"
+          style="display:inline; margin-left:20px;">
+        <select name="status"
+                style="padding:8px; border:1px solid #ddd; border-radius:5px;">
+            <option value="Draft"   {{ 'selected' if invoice[9]=='Draft' }}>Draft</option>
+            <option value="Sent"    {{ 'selected' if invoice[9]=='Sent' }}>Sent</option>
+            <option value="Paid"    {{ 'selected' if invoice[9]=='Paid' }}>Paid</option>
+            <option value="Overdue" {{ 'selected' if invoice[9]=='Overdue' }}>Overdue</option>
+        </select>
+        <button type="submit" class="btn btn-primary"
+                style="margin-left:10px;">Update Status</button>
+    </form>
+</div>
+
+<!-- Customer Info -->
+<div class="card">
+    <h3 style="margin-bottom:15px; color:#2c3e50;">Customer Details</h3>
+    <table>
+        <tr><th>Name</th><td>{{ invoice[11] }}</td></tr>
+        <tr><th>Email</th><td>{{ invoice[12] }}</td></tr>
+        <tr><th>Phone</th><td>{{ invoice[13] }}</td></tr>
+        <tr><th>Company</th><td>{{ invoice[14] }}</td></tr>
+        <tr><th>GST Number</th><td>{{ invoice[15] }}</td></tr>
+    </table>
+</div>
+
+<!-- Invoice Info -->
+<div class="card">
+    <h3 style="margin-bottom:15px; color:#2c3e50;">Invoice Details</h3>
+    <table>
+        <tr><th>Invoice Number</th><td>{{ invoice[1] }}</td></tr>
+        <tr><th>Issue Date</th><td>{{ invoice[3] }}</td></tr>
+        <tr><th>Due Date</th><td>{{ invoice[4] }}</td></tr>
+        <tr><th>Notes</th><td>{{ invoice[10] }}</td></tr>
+    </table>
+</div>
+
+<!-- Line Items -->
+<div class="card">
+    <h3 style="margin-bottom:15px; color:#2c3e50;">Items</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Description</th>
+                <th>Quantity</th>
+                <th>Unit Price</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in items %}
+            <tr>
+                <td>{{ item[2] }}</td>
+                <td>{{ item[3] }}</td>
+                <td>₹{{ "%.2f"|format(item[4]) }}</td>
+                <td>₹{{ "%.2f"|format(item[5]) }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <!-- Totals -->
+    <div style="text-align:right; margin-top:20px; padding-top:15px; border-top:2px solid #eee;">
+        <p style="margin:8px 0;">
+            Subtotal: <strong>₹{{ "%.2f"|format(invoice[5]) }}</strong>
+        </p>
+        <p style="margin:8px 0;">
+            GST ({{ invoice[6] }}%):
+            <strong>₹{{ "%.2f"|format(invoice[7]) }}</strong>
+        </p>
+        <p style="margin:8px 0; font-size:20px; color:#2c3e50;">
+            Total: <strong>₹{{ "%.2f"|format(invoice[8]) }}</strong>
+        </p>
+    </div>
+</div>
+
+{% endblock %}

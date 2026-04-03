@@ -1,0 +1,122 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="page-header">
+    <h1>Create New Invoice</h1>
+    <a href="/invoices" class="btn btn-warning">← Back</a>
+</div>
+
+<div class="card">
+    <form method="POST" action="/invoices/create">
+
+        <!-- Customer Selection -->
+        <div class="form-group">
+            <label>Select Customer *</label>
+            <select name="customer_id" required
+                    style="width:100%; padding:10px; border:1px solid #ddd; border-radius:5px;">
+                <option value="">-- Select Customer --</option>
+                {% for c in customers %}
+                <option value="{{ c[0] }}">{{ c[1] }} — {{ c[2] }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <!-- Dates -->
+        <div style="display:flex; gap:20px;">
+            <div class="form-group" style="flex:1;">
+                <label>Issue Date *</label>
+                <input type="date" name="issue_date" required>
+            </div>
+            <div class="form-group" style="flex:1;">
+                <label>Due Date *</label>
+                <input type="date" name="due_date" required>
+            </div>
+        </div>
+
+        <!-- Line Items -->
+        <h3 style="margin:20px 0 10px; color:#2c3e50;">Invoice Items</h3>
+
+        <table style="width:100%; margin-bottom:10px;">
+            <thead>
+                <tr style="background:#f5f5f5;">
+                    <th style="padding:10px; text-align:left;">Description</th>
+                    <th style="padding:10px; text-align:left; width:100px;">Qty</th>
+                    <th style="padding:10px; text-align:left; width:150px;">Unit Price (₹)</th>
+                </tr>
+            </thead>
+            <tbody id="items-body">
+                <!-- Row 1 — always visible -->
+                <tr>
+                    <td style="padding:5px;">
+                        <input type="text" name="description"
+                               placeholder="e.g. Web Design"
+                               style="width:100%; padding:8px; border:1px solid #ddd; border-radius:5px;">
+                    </td>
+                    <td style="padding:5px;">
+                        <input type="number" name="quantity"
+                               value="1" min="1"
+                               style="width:100%; padding:8px; border:1px solid #ddd; border-radius:5px;">
+                    </td>
+                    <td style="padding:5px;">
+                        <input type="number" name="unit_price"
+                               placeholder="5000" step="0.01"
+                               style="width:100%; padding:8px; border:1px solid #ddd; border-radius:5px;">
+                    </td>
+                </tr>
+                <!-- Row 2 -->
+                <tr>
+                    <td style="padding:5px;">
+                        <input type="text" name="description"
+                               placeholder="e.g. Logo Design"
+                               style="width:100%; padding:8px; border:1px solid #ddd; border-radius:5px;">
+                    </td>
+                    <td style="padding:5px;">
+                        <input type="number" name="quantity"
+                               value="1" min="1"
+                               style="width:100%; padding:8px; border:1px solid #ddd; border-radius:5px;">
+                    </td>
+                    <td style="padding:5px;">
+                        <input type="number" name="unit_price"
+                               placeholder="3000" step="0.01"
+                               style="width:100%; padding:8px; border:1px solid #ddd; border-radius:5px;">
+                    </td>
+                </tr>
+                <!-- Row 3 -->
+                <tr>
+                    <td style="padding:5px;">
+                        <input type="text" name="description"
+                               placeholder="e.g. Hosting Setup"
+                               style="width:100%; padding:8px; border:1px solid #ddd; border-radius:5px;">
+                    </td>
+                    <td style="padding:5px;">
+                        <input type="number" name="quantity"
+                               value="1" min="1"
+                               style="width:100%; padding:8px; border:1px solid #ddd; border-radius:5px;">
+                    </td>
+                    <td style="padding:5px;">
+                        <input type="number" name="unit_price"
+                               placeholder="2000" step="0.01"
+                               style="width:100%; padding:8px; border:1px solid #ddd; border-radius:5px;">
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Notes -->
+        <div class="form-group">
+            <label>Notes</label>
+            <input type="text" name="notes"
+                   placeholder="Payment terms, bank details, etc.">
+        </div>
+
+        <div style="background:#fff3cd; padding:15px; border-radius:5px; margin-bottom:15px;">
+            <strong>GST Note:</strong> 18% GST will be calculated automatically on subtotal.
+        </div>
+
+        <button type="submit" class="btn btn-success">
+            Create Invoice
+        </button>
+    </form>
+</div>
+
+{% endblock %}

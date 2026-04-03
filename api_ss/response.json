@@ -1,0 +1,13 @@
+{
+  "data": {
+    "city": "Ahmedabad",
+    "company": "TechCorp Pvt Ltd",
+    "email": "rajesh@techcorp.com",
+    "gst_number": "24ABCDE1234F1Z5",
+    "id": 1,
+    "name": "Rajesh Patel",
+    "phone": "9876543210",
+    "status": "Active"
+  },
+  "success": true
+}
